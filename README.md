@@ -1,5 +1,7 @@
 # dp-sgd-membership-inference
 
+[![tests](https://github.com/solomonriaz/dp-sgd-membership-inference/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/dp-sgd-membership-inference/actions/workflows/tests.yml)
+
 Differentially private training (DP-SGD) written from scratch. It asks
 three questions:
 
