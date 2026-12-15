@@ -18,13 +18,17 @@ nothing to download.
 
 - **Two accountants** (`src/accountant.py`) for Poisson-subsampled
   DP-SGD under add/remove-one adjacency:
-  - **RDP** (Mironov et al., 2019), the method Opacus and TF Privacy use.
+  - **RDP** (Mironov et al., 2019), the classic DP-SGD accountant, over
+    integer and fractional orders.
   - A numerical **privacy loss distribution** (PLD), composed by FFT
     convolution. Rounding is done both pessimistically and
     optimistically, so the true ε is bracketed from both sides.
   - The tests check RDP against numerical integration (agreement to
     1e−8). They also check that the PLD bracket contains the exact δ of
     the Gaussian mechanism (Balle & Wang, 2018).
+  - As a separate check, Google's `dp-accounting` library (0.7.0) gives
+    the same ε at every noise level used here: inside the PLD bracket,
+    and within 0.01 of the RDP value.
 - **DP-SGD for 1,000 models at once** (`src/dpsgd.py`). For a one-hidden-
   layer network, an example's gradient for each weight matrix is an outer
   product. Its norm is therefore |a|·|δ|, so per-example norms and the
@@ -58,15 +62,15 @@ From `metrics.json`, written by `python experiment.py`.
 
 | Target | σ | ε by PLD (true value bracketed) | ε by RDP, same σ | σ RDP needs for the target |
 |---|---:|---:|---:|---:|
-| ε = 8 | 1.115 | 7.91 – 7.93 | 8.81 | 1.175 (+5.4%) |
-| ε = 4 | 1.749 | 3.91 – 3.93 | 4.29 | 1.835 (+4.9%) |
+| ε = 8 | 1.115 | 7.91 – 7.93 | 8.67 | 1.165 (+4.5%) |
+| ε = 4 | 1.749 | 3.91 – 3.93 | 4.27 | 1.835 (+4.9%) |
 | ε = 2 | 3.061 | 1.91 – 1.93 | 2.10 | 3.183 (+4.0%) |
 | ε = 1 | 5.792 | 0.91 – 0.93 | 1.01 | 5.831 (+0.7%) |
 
 The labels in the tables below are the targets. The guarantee actually
 delivered is slightly better (the PLD column), because σ was calibrated
 on a coarser, still pessimistic grid. With RDP, the same model would have
-been reported as 11% less private at ε = 8.
+been reported as 9% less private at ε = 8.
 
 ### Accuracy and membership inference
 
@@ -123,7 +127,8 @@ Each value is a 95%-confidence lower bound on ε that an attacker
     100,000, and even a million trials barely reach that region. This is
     also why the "final model only" statistic can score above the
     optimal likelihood-ratio test at ε = 2: in that tail the two are
-    within noise.
+    within noise. A threshold search concentrated on the extreme tail
+    (checked separately) moves these bounds by at most 0.15.
 - **Fewer trials give far weaker bounds.** With 500 real training runs
   per world instead of a million simulated ones, the same attack proves
   only 1.59 at ε = 8.

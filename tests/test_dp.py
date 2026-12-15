@@ -96,3 +96,9 @@ def test_canary_statistics():
                     np.r_[np.ones(4000), np.zeros(4000)])
     _, _, auc_final = roc(np.concatenate([final_only(x_in), final_only(x_out)]), np.r_[np.ones(4000), np.zeros(4000)])
     assert auc >= auc_final - 0.01  # the likelihood ratio is the optimal test
+
+
+def test_fractional_order_integral_matches_closed_form():
+    from src.accountant import rdp_sampled_gaussian_numeric
+    for a in (2, 4, 9):
+        assert math.isclose(rdp_sampled_gaussian_numeric(0.05, 1.1, a), rdp_sampled_gaussian(0.05, 1.1, a), rel_tol=1e-6)

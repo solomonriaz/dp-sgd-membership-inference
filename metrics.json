@@ -54,8 +54,8 @@
    "epsilon": 8.0,
    "pld_epsilon_upper": 7.927940363939234,
    "pld_epsilon_lower": 7.911940363777883,
-   "rdp_epsilon": 8.811796743141535,
-   "sigma_needed_by_rdp": 1.1745690543917584,
+   "rdp_epsilon": 8.66530849913028,
+   "sigma_needed_by_rdp": 1.1653901178400432,
    "lr": 0.25,
    "validation_accuracy_by_lr": {
     "0.03": 0.8007614612579346,
@@ -75,8 +75,8 @@
    "epsilon": 4.0,
    "pld_epsilon_upper": 3.9279888049712723,
    "pld_epsilon_lower": 3.9119888042881827,
-   "rdp_epsilon": 4.291684416219027,
-   "sigma_needed_by_rdp": 1.8354509845479012,
+   "rdp_epsilon": 4.270721767586002,
+   "sigma_needed_by_rdp": 1.834877944164993,
    "lr": 0.25,
    "validation_accuracy_by_lr": {
     "0.03": 0.799492359161377,
@@ -96,7 +96,7 @@
    "epsilon": 2.0,
    "pld_epsilon_upper": 1.9279831596728065,
    "pld_epsilon_lower": 1.9119831601232633,
-   "rdp_epsilon": 2.0967486488879636,
+   "rdp_epsilon": 2.0948489432331336,
    "sigma_needed_by_rdp": 3.1826957020173143,
    "lr": 0.125,
    "validation_accuracy_by_lr": {
@@ -143,7 +143,7 @@
    "lira_tpr_at_1%_fpr": 0.057254464285714284,
    "loss_attack_auc": 0.5222223852040816,
    "loss_attack_tpr_at_1%_fpr": 0.009821428571428571,
-   "seconds": 17.4
+   "seconds": 6.0
   },
   "clip only": {
    "test_accuracy_mean": 0.9633593559265137,
@@ -154,7 +154,7 @@
    "lira_tpr_at_1%_fpr": 0.06537946428571428,
    "loss_attack_auc": 0.5244692940848215,
    "loss_attack_tpr_at_1%_fpr": 0.010446428571428572,
-   "seconds": 19.0
+   "seconds": 3.3
   },
   "eps=8": {
    "test_accuracy_mean": 0.9374218583106995,
@@ -165,7 +165,7 @@
    "lira_tpr_at_1%_fpr": 0.014955357142857144,
    "loss_attack_auc": 0.5247926827566964,
    "loss_attack_tpr_at_1%_fpr": 0.01015625,
-   "seconds": 25.3,
+   "seconds": 5.2,
    "dp_bound_tpr_at_0.1%_fpr": 0.06667628596223538,
    "dp_bound_tpr_at_1%_fpr": 0.22494361435166954
   },
@@ -178,7 +178,7 @@
    "lira_tpr_at_1%_fpr": 0.011919642857142858,
    "loss_attack_auc": 0.5245505460778062,
    "loss_attack_tpr_at_1%_fpr": 0.010691964285714286,
-   "seconds": 25.8,
+   "seconds": 8.2,
    "dp_bound_tpr_at_0.1%_fpr": 0.014822306017703488,
    "dp_bound_tpr_at_1%_fpr": 0.07959875248977709
   },
@@ -191,7 +191,7 @@
    "lira_tpr_at_1%_fpr": 0.011383928571428571,
    "loss_attack_auc": 0.5225530951052296,
    "loss_attack_tpr_at_1%_fpr": 0.011897321428571429,
-   "seconds": 25.1,
+   "seconds": 9.8,
    "dp_bound_tpr_at_0.1%_fpr": 0.004872259252022882,
    "dp_bound_tpr_at_1%_fpr": 0.034649905328683575
   },
@@ -204,7 +204,7 @@
    "lira_tpr_at_1%_fpr": 0.009776785714285714,
    "loss_attack_auc": 0.5197318797831632,
    "loss_attack_tpr_at_1%_fpr": 0.011361607142857142,
-   "seconds": 25.1,
+   "seconds": 6.0,
    "dp_bound_tpr_at_0.1%_fpr": 0.0024134910403251827,
    "dp_bound_tpr_at_1%_fpr": 0.020266122040110385
   }

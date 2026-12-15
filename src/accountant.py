@@ -4,7 +4,7 @@ composed over T steps, under add/remove-one adjacency.
 Two accountants, written from the papers:
 
 - RDP (Mironov, Talwar & Zhang, 2019): closed-form Renyi DP at integer
-  orders, converted to (epsilon, delta) with the bound of Balle et al.
+  orders and numerical integration at fractional ones, converted to (epsilon, delta) with the bound of Balle et al.
   (2020, Hypothesis testing interpretations), as Opacus does.
 - PLD: the privacy loss distribution, discretised on a grid with every
   rounding done pessimistically, then composed by repeated FFT convolution
@@ -16,7 +16,8 @@ import math
 import numpy as np
 from scipy import signal, special, stats
 
-ORDERS = list(range(2, 257))
+# Fractional orders matter when epsilon is large: the best order is small.
+ORDERS = [1.25, 1.5, 1.75] + [2 + i / 4 for i in range(41)] + list(range(13, 257))
 
 
 # ---- RDP ---------------------------------------------------------------------
@@ -34,12 +35,31 @@ def rdp_sampled_gaussian(q, sigma, alpha):
     return float(special.logsumexp(log_terms) / (alpha - 1))
 
 
+def rdp_sampled_gaussian_numeric(q, sigma, alpha, points=400_001):
+    """RDP at any real order alpha > 1, by integrating
+    E_Q[(P/Q)^alpha] = int P^alpha Q^(1-alpha) dx in log space, with
+    P = (1-q) N(0, s^2) + q N(1, s^2) and Q = N(0, s^2). Used for
+    fractional orders; checked against the closed form at integers."""
+    s = sigma
+    x = np.linspace(-60 * s, 60 * s + 1, points)
+    log_q = stats.norm.logpdf(x, 0, s)
+    log_p = np.logaddexp(math.log1p(-q) + log_q, math.log(q) + stats.norm.logpdf(x, 1, s))
+    log_f = alpha * log_p + (1 - alpha) * log_q
+    return float((special.logsumexp(log_f) + math.log(x[1] - x[0])) / (alpha - 1))
+
+
+def rdp_at(q, sigma, alpha):
+    if float(alpha).is_integer():
+        return rdp_sampled_gaussian(q, sigma, int(alpha))
+    return rdp_sampled_gaussian_numeric(q, sigma, alpha)
+
+
 def rdp_epsilon(q, sigma, steps, delta, orders=ORDERS):
     """Smallest epsilon over orders, with the conversion
     eps = rdp + log((a-1)/a) - (log delta + log a) / (a - 1)."""
     best = math.inf
     for a in orders:
-        rdp = steps * rdp_sampled_gaussian(q, sigma, a)
+        rdp = steps * rdp_at(q, sigma, a)
         eps = rdp + math.log((a - 1) / a) - (math.log(delta) + math.log(a)) / (a - 1)
         best = min(best, eps)
     return max(best, 0.0)
