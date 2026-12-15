@@ -139,8 +139,10 @@ measured leakage is far smaller.
 
 ## Run it
 
+Needs Python 3.12 or newer (the pinned SciPy requires it).
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -q               # ~30 s
 python experiment.py    # writes metrics.json; about 45 min on an M4 CPU
