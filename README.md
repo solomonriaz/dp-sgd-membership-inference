@@ -16,6 +16,11 @@ audits are all implemented here, without Opacus or TensorFlow Privacy.
 Everything runs on scikit-learn's bundled digits dataset, so there is
 nothing to download.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Stronger privacy costs accuracy, slowly at first. no privacy 96.2%; ε = 8 93.7%; ε = 4 92.3%; ε = 2 89.7%; ε = 1 80.7%">
+</picture>
+
 ## What is in it
 
 - **Two accountants** (`src/accountant.py`) for Poisson-subsampled
